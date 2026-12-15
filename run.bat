@@ -15,23 +15,25 @@ echo.
 echo  ==============================================
 echo   Smart Canteen Food Waste Planner  (ML-05)
 echo  ==============================================
-echo   1. Open dashboard            (default)
-echo   2. Install / update requirements
-echo   3. Regenerate synthetic data + retrain
-echo   4. Run tests (saves evidence\test_log.txt)
-echo   5. Rebuild PDFs (SRS + final report)
-echo   6. Full setup: install, data, train, tests, evidence, dashboard
+echo   1. Open dashboard on this computer   (default)
+echo   2. Open dashboard + share a PUBLIC link (anyone on the internet)
+echo   3. Install / update requirements
+echo   4. Regenerate synthetic data + retrain
+echo   5. Run tests (saves evidence\test_log.txt)
+echo   6. Rebuild PDFs (SRS + final report)
+echo   7. Full setup: install, data, train, tests, evidence, dashboard
 echo   0. Exit
 echo.
 set "choice=1"
 set /p "choice=Choose [1]: "
 
 if "%choice%"=="1" goto dashboard
-if "%choice%"=="2" goto install
-if "%choice%"=="3" goto retrain
-if "%choice%"=="4" goto tests
-if "%choice%"=="5" goto pdfs
-if "%choice%"=="6" goto full
+if "%choice%"=="2" goto public
+if "%choice%"=="3" goto install
+if "%choice%"=="4" goto retrain
+if "%choice%"=="5" goto tests
+if "%choice%"=="6" goto pdfs
+if "%choice%"=="7" goto full
 if "%choice%"=="0" exit /b 0
 echo Invalid choice.
 goto menu
@@ -73,16 +75,36 @@ type evidence\test_log.txt | findstr /r /c:"passed" /c:"failed"
 python tools\acceptance_evidence.py
 goto dashboard
 
-:dashboard
+:prepare
 python -c "import streamlit, plotly, sklearn, scipy" >nul 2>nul
 if errorlevel 1 (
     echo Installing missing packages...
-    python -m pip install -r requirements.txt || (echo [error] Package install failed. & pause & goto menu)
+    python -m pip install -r requirements.txt
 )
 if not exist data\raw\canteen_daily_log_raw.csv python cli.py generate
 if not exist models\demand_model_latest.joblib python cli.py train
-echo.
-echo Starting dashboard at http://localhost:8501  (press Ctrl+C here to stop)
-python -m streamlit run app.py --server.port 8501 --server.headless false
+exit /b 0
+
+:dashboard
+call :prepare
+python tools\launch.py
 pause
 goto menu
+
+:public
+call :prepare
+call :need_cloudflared
+python tools\launch.py --public
+pause
+goto menu
+
+:need_cloudflared
+python -c "import sys; sys.path.insert(0, 'tools'); import launch; sys.exit(0 if launch.find_cloudflared() else 1)"
+if not errorlevel 1 exit /b 0
+echo.
+echo  A public link needs the free tool "cloudflared" from Cloudflare (one-time install, about 20 MB).
+set "inst=N"
+set /p "inst=Install it now with winget? [Y/N]: "
+if /i not "%inst%"=="Y" exit /b 0
+winget install --id Cloudflare.cloudflared --accept-source-agreements --accept-package-agreements
+exit /b 0

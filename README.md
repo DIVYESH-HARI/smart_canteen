@@ -6,6 +6,10 @@ Forecasts next-service demand for each canteen menu item, corrects for stock-out
 
 Double-click **`run.bat`**. A menu opens; press Enter to launch the dashboard. If anything is missing, it installs the packages, generates the data and trains the model first. Option 6 runs the full setup: install, data, train, tests, evidence and dashboard.
 
+## Share a link from your own PC
+
+In `run.bat`, **option 1** prints two links: one for this computer and one for phones or laptops on the **same Wi-Fi**. **Option 2** also creates a temporary **public link** (`https://….trycloudflare.com`) that anyone on the internet can open while the window stays open. It uses Cloudflare's free `cloudflared` tool; the first time, `run.bat` offers to install it with `winget`.
+
 ## Deploy online (free): Streamlit Community Cloud
 
 1. Go to https://share.streamlit.io and sign in with GitHub.
