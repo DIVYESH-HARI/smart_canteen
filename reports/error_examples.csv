@@ -1,0 +1,4 @@
+service_date,meal_slot,item_id,day_type,event_flag,rain_flag,units_prepared,units_sold,censored,true_demand,mu,p10,p90,baseline_pred
+2026-11-13,snacks,samosa,regular,0,1,394,394,True,581,316.32,222.0,419.0,308.25
+2026-10-30,snacks,samosa,regular,1,1,400,400,True,631,455.39,320.0,602.0,254.0
+2026-10-30,lunch,veg_biryani,regular,1,1,251,251,True,308,454.57,328.0,591.0,216.75

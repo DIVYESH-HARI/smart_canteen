@@ -1,0 +1,10 @@
+item_id,item,slot,price,unit_cost,disposal_cost,goodwill_penalty,waste_cost_per_unit (Co),lost_sale_cost_per_unit (Cu),critical_ratio,shelf_life_days,max_batch
+idli_sambar,Idli Sambar,breakfast,30,12,2,6,14,24.0,0.632,1,260
+masala_dosa,Masala Dosa,breakfast,45,18,2,8,20,35.0,0.636,1,180
+pongal,Ven Pongal,breakfast,35,13,2,5,15,27.0,0.643,1,150
+veg_biryani,Veg Biryani,lunch,90,42,4,20,46,68.0,0.596,1,320
+lemon_rice,Lemon Rice,lunch,40,14,3,6,17,32.0,0.653,1,220
+curd_rice,Curd Rice,lunch,40,16,3,6,19,30.0,0.612,1,200
+paneer_wrap,Paneer Wrap,lunch,80,38,3,15,41,57.0,0.582,1,160
+samosa,Samosa,snacks,20,7,1,5,8,18.0,0.692,1,400
+veg_puff,Veg Puff,snacks,25,10,1,4,11,19.0,0.633,2,250

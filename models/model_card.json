@@ -1,0 +1,54 @@
+{
+  "model_version": "20261212-190629",
+  "package_version": "1.0.0",
+  "model": "glm_censoring_aware",
+  "trained_on_rows": 851,
+  "data_end": "2026-11-21",
+  "raw_log_sha256_12": "6b2ee3e0748b",
+  "holdout_start": "2026-10-25",
+  "holdout_weeks": 4,
+  "seed": 2026,
+  "dispersion_k_by_item": {
+    "idli_sambar": 26.4,
+    "masala_dosa": 19.5,
+    "pongal": 16.3,
+    "curd_rice": 17.6,
+    "lemon_rice": 24.6,
+    "paneer_wrap": 13.7,
+    "veg_biryani": 21.9,
+    "samosa": 17.1,
+    "veg_puff": 21.4
+  },
+  "selection": {
+    "rule": "lowest censored NLL on the last 3 training weeks (holdout untouched)",
+    "validation_nll": {
+      "glm_censoring_aware": 3.7843,
+      "hgb_censoring_aware": 3.9276
+    },
+    "chosen": "glm_censoring_aware"
+  },
+  "holdout_metrics": {
+    "MAE_vs_true": 33.7794,
+    "WAPE_vs_true": 0.2008,
+    "bias_vs_true": 1.7859,
+    "RMSE_vs_true": 48.7941,
+    "coverage80_vs_true": 0.8194,
+    "pinball_at_CR_vs_true": 16.6839,
+    "MAE_vs_sold_uncensored": 26.3779,
+    "WAPE_vs_sold_uncensored": 0.2007,
+    "bias_vs_sold_uncensored": 19.0704,
+    "RMSE_vs_sold_uncensored": 35.5819,
+    "bias_on_censored_rows_vs_sold": 18.4621,
+    "censored_NLL_holdout": 3.3073,
+    "censored_NLL_validation": 3.7843,
+    "selected": true
+  },
+  "hyperparameters": {
+    "family": "poisson",
+    "alpha": 0.001,
+    "interactions": "item x event/rain/day_type",
+    "em_iterations": 6,
+    "use_sellout_time": true,
+    "sellout_time_weight": 0.75
+  }
+}

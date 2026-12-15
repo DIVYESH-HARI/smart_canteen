@@ -1,0 +1,5 @@
+model,MAE_vs_true,WAPE_vs_true,bias_vs_true,RMSE_vs_true,coverage80_vs_true,pinball_at_CR_vs_true,MAE_vs_sold_uncensored,WAPE_vs_sold_uncensored,bias_vs_sold_uncensored,RMSE_vs_sold_uncensored,bias_on_censored_rows_vs_sold,censored_NLL_holdout,censored_NLL_validation,selected
+seasonal_rolling_baseline,44.9988,0.2675,-26.0521,70.1127,0.6528,24.0005,23.9094,0.1819,5.7464,32.2794,-35.0545,3.7171,,False
+glm_censoring_aware,33.7794,0.2008,1.7859,48.7941,0.8194,16.6839,26.3779,0.2007,19.0704,35.5819,18.4621,3.3073,3.7843,True
+hgb_naive_sales,39.4223,0.2344,-23.0069,61.9292,0.7685,20.4765,21.6523,0.1648,3.3739,28.5819,-22.4242,3.5105,,False
+hgb_censoring_aware,38.1487,0.2268,-18.2576,60.4725,0.8102,19.3256,23.6103,0.1797,5.8122,31.01,-13.5863,3.474,3.9276,False

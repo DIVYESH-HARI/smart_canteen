@@ -1,0 +1,4 @@
+policy,description,prepared,demand,sold,waste_units,lost_units,waste_cost,lost_sales_cost,total_cost,revenue,stockout_services,services,waste_rate,fill_rate,stockout_rate
+status_quo,Status quo - manager's logged prep (habit: recent sales + buffer),39365,36332,32646,6719,3686,127396,131371.0,258767.0,1430400,75,216,0.1707,0.8985,0.3472
+rolling_buffer,Rolling baseline - same-weekday 4-week mean of sales + 10% buffer,33404,36332,30386,3018,5946,63792,196394.0,260186.0,1347250,112,216,0.0903,0.8363,0.5185
+ml_newsvendor,ML newsvendor - censoring-aware forecast at the cost-based quantile,37625,36332,33389,4211,2943,80629,102232.0,182861.0,1467855,70,216,0.1119,0.919,0.3241

@@ -1,0 +1,86 @@
+raw_row,field,raw_value,clean_value,action
+89,item_id,PANEER_WRAP,paneer_wrap,normalised case/whitespace
+120,item_id, Masala_Dosa ,masala_dosa,normalised case/whitespace
+122,item_id,VEG_BIRYANI,veg_biryani,normalised case/whitespace
+243,item_id, Samosa ,samosa,normalised case/whitespace
+255,item_id,MASALA_DOSA,masala_dosa,normalised case/whitespace
+281,item_id,IDLI_SAMBAR,idli_sambar,normalised case/whitespace
+285,item_id,LEMON_RICE,lemon_rice,normalised case/whitespace
+287,item_id,PANEER_WRAP,paneer_wrap,normalised case/whitespace
+294,item_id,LEMON_RICE,lemon_rice,normalised case/whitespace
+322,item_id,CURD_RICE,curd_rice,normalised case/whitespace
+341,item_id,PANEER_WRAP,paneer_wrap,normalised case/whitespace
+386,item_id, Paneer_Wrap ,paneer_wrap,normalised case/whitespace
+402,item_id,LEMON_RICE,lemon_rice,normalised case/whitespace
+419,item_id, Veg_Biryani ,veg_biryani,normalised case/whitespace
+469,item_id,VEG_PUFF,veg_puff,normalised case/whitespace
+507,item_id, Masala_Dosa ,masala_dosa,normalised case/whitespace
+568,item_id,VEG_PUFF,veg_puff,normalised case/whitespace
+593,item_id,PANEER_WRAP,paneer_wrap,normalised case/whitespace
+597,item_id,MASALA_DOSA,masala_dosa,normalised case/whitespace
+657,item_id, Samosa ,samosa,normalised case/whitespace
+715,item_id,PONGAL,pongal,normalised case/whitespace
+786,item_id,MASALA_DOSA,masala_dosa,normalised case/whitespace
+801,item_id, Samosa ,samosa,normalised case/whitespace
+816,item_id,LEMON_RICE,lemon_rice,normalised case/whitespace
+835,item_id,CURD_RICE,curd_rice,normalised case/whitespace
+841,item_id, Pongal ,pongal,normalised case/whitespace
+852,item_id, Lemon_Rice ,lemon_rice,normalised case/whitespace
+865,item_id,VEG_PUFF,veg_puff,normalised case/whitespace
+18,meal_slot,Snacks,snacks,normalised case
+125,meal_slot,Lunch,lunch,normalised case
+135,meal_slot,Snacks,snacks,normalised case
+163,meal_slot,Snacks,snacks,normalised case
+183,meal_slot,Breakfast,breakfast,normalised case
+194,meal_slot,Lunch,lunch,normalised case
+217,meal_slot,Snacks,snacks,normalised case
+234,meal_slot,Snacks,snacks,normalised case
+290,meal_slot,Breakfast,breakfast,normalised case
+292,meal_slot,Breakfast,breakfast,normalised case
+319,meal_slot,Breakfast,breakfast,normalised case
+329,meal_slot,Lunch,lunch,normalised case
+346,meal_slot,Breakfast,breakfast,normalised case
+364,meal_slot,Breakfast,breakfast,normalised case
+380,meal_slot,Breakfast,breakfast,normalised case
+420,meal_slot,Lunch,lunch,normalised case
+451,meal_slot,Snacks,snacks,normalised case
+452,meal_slot,Breakfast,breakfast,normalised case
+463,meal_slot,Breakfast,breakfast,normalised case
+480,meal_slot,Breakfast,breakfast,normalised case
+482,meal_slot,Lunch,lunch,normalised case
+501,meal_slot,Lunch,lunch,normalised case
+549,meal_slot,Snacks,snacks,normalised case
+589,meal_slot,Breakfast,breakfast,normalised case
+631,meal_slot,Snacks,snacks,normalised case
+693,meal_slot,Snacks,snacks,normalised case
+748,meal_slot,Snacks,snacks,normalised case
+814,meal_slot,Breakfast,breakfast,normalised case
+822,meal_slot,Breakfast,breakfast,normalised case
+864,meal_slot,Snacks,snacks,normalised case
+24,service_date,05/08/2026,2026-08-05,dd/mm/yyyy -> ISO
+126,service_date,18/08/2026,2026-08-18,dd/mm/yyyy -> ISO
+138,service_date,20/08/2026,2026-08-20,dd/mm/yyyy -> ISO
+155,service_date,22/08/2026,2026-08-22,dd/mm/yyyy -> ISO
+157,service_date,22/08/2026,2026-08-22,dd/mm/yyyy -> ISO
+187,service_date,26/08/2026,2026-08-26,dd/mm/yyyy -> ISO
+207,service_date,28/08/2026,2026-08-28,dd/mm/yyyy -> ISO
+286,service_date,08/09/2026,2026-09-08,dd/mm/yyyy -> ISO
+298,service_date,09/09/2026,2026-09-09,dd/mm/yyyy -> ISO
+370,service_date,18/09/2026,2026-09-18,dd/mm/yyyy -> ISO
+449,service_date,29/09/2026,2026-09-29,dd/mm/yyyy -> ISO
+454,service_date,30/09/2026,2026-09-30,dd/mm/yyyy -> ISO
+466,service_date,01/10/2026,2026-10-01,dd/mm/yyyy -> ISO
+538,service_date,10/10/2026,2026-10-10,dd/mm/yyyy -> ISO
+562,service_date,14/10/2026,2026-10-14,dd/mm/yyyy -> ISO
+572,service_date,15/10/2026,2026-10-15,dd/mm/yyyy -> ISO
+576,service_date,15/10/2026,2026-10-15,dd/mm/yyyy -> ISO
+587,service_date,17/10/2026,2026-10-17,dd/mm/yyyy -> ISO
+667,service_date,27/10/2026,2026-10-27,dd/mm/yyyy -> ISO
+675,service_date,28/10/2026,2026-10-28,dd/mm/yyyy -> ISO
+683,service_date,29/10/2026,2026-10-29,dd/mm/yyyy -> ISO
+762,service_date,09/11/2026,2026-11-09,dd/mm/yyyy -> ISO
+804,service_date,14/11/2026,2026-11-14,dd/mm/yyyy -> ISO
+836,service_date,18/11/2026,2026-11-18,dd/mm/yyyy -> ISO
+842,service_date,19/11/2026,2026-11-19,dd/mm/yyyy -> ISO
+866,<row>,duplicate,<dropped>,duplicate of an earlier entry
+867,<row>,duplicate,<dropped>,duplicate of an earlier entry

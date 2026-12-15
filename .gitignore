@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Old model versions from experiments (latest model + model card are kept)
+models/demand_model_v*.joblib
+
+# Runtime logs written by the dashboard
+data/manager_overrides.csv
+
+# Local tool / editor settings
+.claude/
+.vscode/
+.idea/
+.streamlit/secrets.toml
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini

@@ -1,0 +1,19 @@
+service_date,meal_slot,item_id,observer,counted_prepared,counted_sold,counted_leftover,notes
+YYYY-MM-DD,breakfast,idli_sambar,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,breakfast,masala_dosa,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,breakfast,pongal,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,lunch,veg_biryani,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,lunch,lemon_rice,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,lunch,curd_rice,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,lunch,paneer_wrap,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,snacks,samosa,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,snacks,veg_puff,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,breakfast,idli_sambar,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,breakfast,masala_dosa,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,breakfast,pongal,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,lunch,veg_biryani,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,lunch,lemon_rice,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,lunch,curd_rice,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,lunch,paneer_wrap,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,snacks,samosa,,,,,FILL IN FROM A REAL OBSERVATION - do not invent
+YYYY-MM-DD,snacks,veg_puff,,,,,FILL IN FROM A REAL OBSERVATION - do not invent

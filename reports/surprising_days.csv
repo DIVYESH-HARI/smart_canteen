@@ -1,0 +1,11 @@
+service_date,meal_slot,mean_z,excess_units,items_sold_out,items,day_type,event_flag,rain_flag,earliest_sellout
+2026-10-14,lunch,3.479,587.383,4,4,regular,0,1,13:03
+2026-11-07,snacks,2.567,165.911,2,2,weekend,0,1,17:30
+2026-10-30,snacks,1.862,198.801,1,1,regular,1,1,17:35
+2026-10-14,snacks,1.851,248.338,2,2,regular,0,1,17:56
+2026-08-20,breakfast,1.742,144.119,3,3,regular,0,1,09:35
+2026-09-11,breakfast,1.537,97.172,1,3,regular,1,1,09:36
+2026-09-03,breakfast,1.449,112.317,1,3,regular,0,0,09:50
+2026-09-23,snacks,1.301,145.445,2,2,exam,0,0,17:46
+2026-08-11,snacks,1.296,155.432,2,2,regular,0,1,17:38
+2026-10-02,snacks,1.278,51.049,0,2,holiday,0,0,-

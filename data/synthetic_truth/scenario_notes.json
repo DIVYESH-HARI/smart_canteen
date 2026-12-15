@@ -1,0 +1,20 @@
+{
+  "warning": "Synthetic ground truth. Not observed data. Used only to score simulations/tests.",
+  "surprise_day": {
+    "date": "2026-10-14",
+    "multipliers": {
+      "lunch": 1.75,
+      "snacks": 1.6
+    },
+    "story": "Nearby private mess closed for a surprise inspection; hostel students came to the campus canteen. Not visible in any feature."
+  },
+  "unplanned_closure": {
+    "date": "2026-09-03",
+    "slots": [
+      "lunch",
+      "snacks"
+    ],
+    "reason": "Power outage from 11:00, canteen shut"
+  },
+  "nb_dispersion_k": 25.0
+}

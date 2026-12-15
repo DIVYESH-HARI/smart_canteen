@@ -1,0 +1,35 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0 -- C:\Python313\python.exe
+rootdir: G:\cybernaut miniproject\food
+plugins: anyio-4.11.0, langsmith-0.4.34
+collecting ... collected 26 items
+
+tests/test_requirements.py::test_T2_raw_log_is_never_modified PASSED     [  3%]
+tests/test_requirements.py::test_T2_schema_inconsistencies_fixed PASSED  [  7%]
+tests/test_requirements.py::test_FR01_reconciliation_holds_on_ok_rows PASSED [ 11%]
+tests/test_requirements.py::test_FR01_documented_disposal_is_accounted PASSED [ 15%]
+tests/test_requirements.py::test_FR01_mismatches_flagged_and_excluded_from_training PASSED [ 19%]
+tests/test_requirements.py::test_FR02_baseline_and_candidates_exist_and_candidate_wins PASSED [ 23%]
+tests/test_requirements.py::test_FR02_time_ordered_split_no_overlap PASSED [ 26%]
+tests/test_requirements.py::test_FR02_model_selection_does_not_use_holdout PASSED [ 30%]
+tests/test_requirements.py::test_FR03_censoring_flags PASSED             [ 34%]
+tests/test_requirements.py::test_FR03_safe_quantity_follows_critical_ratio PASSED [ 38%]
+tests/test_requirements.py::test_FR04_three_policies_simulated_with_cost_split PASSED [ 42%]
+tests/test_requirements.py::test_FR05_intervals_ordered_and_calibrated PASSED [ 46%]
+tests/test_requirements.py::test_FR05_override_changes_expected_cost PASSED [ 50%]
+tests/test_requirements.py::test_AT01_best_seller_sells_out_early_and_model_does_not_trust_sales PASSED [ 53%]
+tests/test_requirements.py::test_AT02_cancelled_event_changes_advice PASSED [ 57%]
+tests/test_requirements.py::test_AT03_penalty_moves_quantity_and_cost_tradeoff PASSED [ 61%]
+tests/test_requirements.py::test_AT03_simulated_lost_sales_fall_with_penalty PASSED [ 65%]
+tests/test_requirements.py::test_NFR01_batch_limit_never_exceeded PASSED [ 69%]
+tests/test_requirements.py::test_NFR01_no_carry_over_beyond_shelf_life PASSED [ 73%]
+tests/test_requirements.py::test_NFR02_costs_assumptions_and_horizon_declared PASSED [ 76%]
+tests/test_requirements.py::test_NFR03_manual_closure_correction PASSED  [ 80%]
+tests/test_requirements.py::test_unique_constraint_surprising_day_detected PASSED [ 84%]
+tests/test_requirements.py::test_T6_cli_rejects_bad_input_gracefully[args0] PASSED [ 88%]
+tests/test_requirements.py::test_T6_cli_rejects_bad_input_gracefully[args1] PASSED [ 92%]
+tests/test_requirements.py::test_T6_cli_rejects_bad_input_gracefully[args2] PASSED [ 96%]
+tests/test_requirements.py::test_expected_outcomes_identity PASSED       [100%]
+
+- generated xml file: G:\cybernaut miniproject\food\evidence\junit_results.xml -
+============================= 26 passed in 41.33s =============================

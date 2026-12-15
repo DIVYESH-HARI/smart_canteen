@@ -1,0 +1,33 @@
+{
+  "team_id": "TEAM-ML05-A",
+  "variant_note": "Team-specific item set (South-Indian campus menu, 9 items over 3 slots) and cost matrix. Mentor may edit this file to apply a live variation (CP-5).",
+  "currency": "INR",
+  "random_seed": 2026,
+  "data_start": "2026-08-03",
+  "data_end": "2026-11-21",
+  "holdout_weeks": 4,
+  "service_level_cap": 0.97,
+  "slots": {
+    "breakfast": {"open": "07:30", "close": "10:00"},
+    "lunch":     {"open": "12:00", "close": "14:30"},
+    "snacks":    {"open": "16:00", "close": "18:30"}
+  },
+  "items": {
+    "idli_sambar":  {"name": "Idli Sambar",   "slot": "breakfast", "price_band": "low",  "price": 30, "unit_cost": 12, "disposal_cost": 2, "goodwill_penalty": 6,  "shelf_life_days": 1, "max_batch": 260},
+    "masala_dosa":  {"name": "Masala Dosa",   "slot": "breakfast", "price_band": "mid",  "price": 45, "unit_cost": 18, "disposal_cost": 2, "goodwill_penalty": 8,  "shelf_life_days": 1, "max_batch": 180},
+    "pongal":       {"name": "Ven Pongal",    "slot": "breakfast", "price_band": "low",  "price": 35, "unit_cost": 13, "disposal_cost": 2, "goodwill_penalty": 5,  "shelf_life_days": 1, "max_batch": 150},
+    "veg_biryani":  {"name": "Veg Biryani",   "slot": "lunch",     "price_band": "high", "price": 90, "unit_cost": 42, "disposal_cost": 4, "goodwill_penalty": 20, "shelf_life_days": 1, "max_batch": 320},
+    "lemon_rice":   {"name": "Lemon Rice",    "slot": "lunch",     "price_band": "low",  "price": 40, "unit_cost": 14, "disposal_cost": 3, "goodwill_penalty": 6,  "shelf_life_days": 1, "max_batch": 220},
+    "curd_rice":    {"name": "Curd Rice",     "slot": "lunch",     "price_band": "low",  "price": 40, "unit_cost": 16, "disposal_cost": 3, "goodwill_penalty": 6,  "shelf_life_days": 1, "max_batch": 200},
+    "paneer_wrap":  {"name": "Paneer Wrap",   "slot": "lunch",     "price_band": "high", "price": 80, "unit_cost": 38, "disposal_cost": 3, "goodwill_penalty": 15, "shelf_life_days": 1, "max_batch": 160},
+    "samosa":       {"name": "Samosa",        "slot": "snacks",    "price_band": "low",  "price": 20, "unit_cost": 7,  "disposal_cost": 1, "goodwill_penalty": 5,  "shelf_life_days": 1, "max_batch": 400},
+    "veg_puff":     {"name": "Veg Puff",      "slot": "snacks",    "price_band": "low",  "price": 25, "unit_cost": 10, "disposal_cost": 1, "goodwill_penalty": 4,  "shelf_life_days": 2, "max_batch": 250}
+  },
+  "cost_assumptions": {
+    "waste_cost_per_unit": "unit_cost + disposal_cost (no salvage value; leftovers are not resold beyond shelf life)",
+    "lost_sale_cost_per_unit": "(price - unit_cost) lost margin + goodwill_penalty (customer walks away / dissatisfaction)",
+    "horizon": "Holdout period = last 4 weeks of the log, reported per week and in total",
+    "carry_over": "Only items with shelf_life_days >= 2 may be carried to the next day's same slot; older units are discarded as waste (FIFO).",
+    "food_safety": "Shelf life and max batch come from the kitchen's own rules. The planner never extends them and makes no food-safety judgments."
+  }
+}
