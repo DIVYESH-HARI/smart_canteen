@@ -117,7 +117,18 @@ def get_ledger(_raw_m, _clo_m):
 
 @st.cache_resource(show_spinner=False)
 def get_model(_m):
-    return load_model()
+    """Load the saved model; if it is missing or was saved with other library versions, rebuild it."""
+    try:
+        return load_model()
+    except Exception:
+        from canteen.pipeline import run_experiment
+        with st.spinner("First start: preparing the forecast model (about a minute)..."):
+            if not RAW_LOG.exists():
+                from canteen.generate_data import main as generate
+                generate()
+            run_experiment(save=True, verbose=False)
+        st.cache_data.clear()
+        return load_model()
 
 
 @st.cache_data(show_spinner=False)

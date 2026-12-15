@@ -6,6 +6,17 @@ Forecasts next-service demand for each canteen menu item, corrects for stock-out
 
 Double-click **`run.bat`**. A menu opens; press Enter to launch the dashboard. If anything is missing, it installs the packages, generates the data and trains the model first. Option 6 runs the full setup: install, data, train, tests, evidence and dashboard.
 
+## Deploy online (free): Streamlit Community Cloud
+
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. Click **Create app**, then **Deploy a public app from GitHub**.
+3. Repository `DIVYESH-HARI/smart_canteen`, branch `main`, main file `app.py`.
+4. Open **Advanced settings** and choose Python **3.12** or **3.13**. Then click **Deploy**.
+
+The first start takes a few minutes while the packages install. If the saved model can't be loaded, the app rebuilds it automatically (about 1 minute).
+
+> **Not Vercel / Netlify.** Those hosts only run short serverless functions. A Streamlit app needs a server that stays running, so use Streamlit Community Cloud, Render, Railway or Hugging Face Spaces.
+
 ## Quick start (Windows / macOS / Linux, Python 3.11+)
 
 ```
