@@ -1,0 +1,19 @@
+# Render Blueprint: deploys the Smart Canteen dashboard as a free web service.
+# On render.com: New + -> Blueprint -> pick this GitHub repo -> Apply.
+services:
+  - type: web
+    name: smart-canteen
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: >-
+      streamlit run app.py
+      --server.port $PORT
+      --server.address 0.0.0.0
+      --server.headless true
+      --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7

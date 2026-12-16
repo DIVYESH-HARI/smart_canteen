@@ -10,6 +10,31 @@ Double-click **`run.bat`**. A menu opens; press Enter to launch the dashboard. I
 
 In `run.bat`, **option 1** prints two links: one for this computer and one for phones or laptops on the **same Wi-Fi**. **Option 2** also creates a temporary **public link** (`https://….trycloudflare.com`) that anyone on the internet can open while the window stays open. It uses Cloudflare's free `cloudflared` tool; the first time, `run.bat` offers to install it with `winget`.
 
+## Deploy online (free): Render
+
+The repo includes `render.yaml`, which holds every setting Render needs.
+
+1. Push this folder to GitHub, including `render.yaml`, `.python-version`, `models/` and `reports/`.
+2. Go to https://render.com and sign in with GitHub.
+3. Click **New +** → **Blueprint**, pick the `smart_canteen` repository, then click **Apply**.
+4. Wait for the first build (about 3–5 minutes). Your link is `https://smart-canteen-xxxx.onrender.com`.
+
+If you'd rather fill in the settings yourself (**New +** → **Web Service**):
+
+| Setting | Value |
+|---|---|
+| Runtime | Python 3 |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true` |
+| Instance type | Free |
+| Environment variable | `PYTHON_VERSION` = `3.13.7` |
+| Health check path | `/_stcore/health` |
+
+Good to know about the free plan:
+- **It sleeps after 15 minutes with no visitors.** The next visit takes about 1 minute to wake it, so open the link a few minutes before you present.
+- **Changes made in the app (closed days, events) are lost when the service restarts or redeploys.** To keep a change, edit the CSV in `data/` and push it.
+- **Every push to `main` redeploys automatically.**
+
 ## Deploy online (free): Streamlit Community Cloud
 
 1. Go to https://share.streamlit.io and sign in with GitHub.

@@ -1,0 +1,94 @@
+
+==============================================================================
+ STEP 1: Load the settings and the raw kitchen log
+==============================================================================
+Raw log: 866 rows, 15 columns  (2026-08-03 to 2026-11-21)
+Dishes : Idli Sambar, Masala Dosa, Ven Pongal, Veg Biryani, Lemon Rice, Curd Rice, Paneer Wrap, Samosa, Veg Puff
+
+First 5 rows of the raw log:
+  service_date  meal_slot      item_id  units_prepared  units_sold  leftover_units sellout_time day_type  event_flag  rain_flag
+0   2026-08-03  breakfast  idli_sambar             178         119            59.0          NaN  regular           0          1
+1   2026-08-03  breakfast  masala_dosa             131         131             0.0        09:58  regular           0          1
+2   2026-08-03  breakfast       pongal              82          78             4.0          NaN  regular           0          1
+3   2026-08-03      lunch  veg_biryani             254         254             0.0        14:28  regular           0          1
+4   2026-08-03      lunch   lemon_rice             151         151             0.0        13:41  regular           0          1
+
+==============================================================================
+ STEP 2: Clean and check the records
+==============================================================================
+Cleaning actions logged : 85
+Rows after cleaning     : 864  over 96 days
+Record-check status     : {'ok': 820, 'ok_documented_disposal': 26, 'mismatch_undocumented': 7, 'closure': 6, 'unverifiable_missing_leftover': 5}
+Sold-out (censored) rows: 280  (32.6%)
+
+==============================================================================
+ STEP 3: Split by time and build the features
+==============================================================================
+Training rows: 648   (before 2026-10-25)
+Test rows    : 216   (last 4 weeks, never used for training)
+Features     : item_id, meal_slot, dow, day_type, price_band, event_flag, rain_flag,
+               temp_c, week_idx, recent_sales, recent_censored
+
+==============================================================================
+ STEP 4: Train the baseline and the censoring-aware Poisson model
+==============================================================================
+Training Poisson GLM with 6 rounds of sold-out correction (EM)...
+
+Spread k of the negative binomial, per dish (censored maximum likelihood):
+{'idli_sambar': 21.3, 'masala_dosa': 16.5, 'pongal': 15.3, 'curd_rice': 19.8, 'lemon_rice': 19.7, 'paneer_wrap': 13.1, 'veg_biryani': 20.1, 'samosa': 17.5, 'veg_puff': 19.8}
+
+Sold-out rows: recorded sales vs corrected demand estimate
+service_date     item_id  units_sold sellout_time  demand_estimate
+  2026-08-03 masala_dosa         131        09:58            141.0
+  2026-08-03  lemon_rice         151        13:41            217.0
+  2026-08-03 veg_biryani         254        14:28            274.0
+  2026-08-03      samosa         289        17:42            416.0
+  2026-08-03    veg_puff         175        17:53            229.0
+
+Example: forecast mean 230, k 20.1, sold out at 250 -> expected demand E[D | D >= 250] = 289.7
+
+==============================================================================
+ STEP 5: Test both models on the 4 unseen weeks
+==============================================================================
+                                MAE  WAPE   bias   RMSE
+Simple average                45.00  0.27 -26.05  70.11
+Poisson GLM (sold-out aware)  33.78  0.20   1.79  48.79
+
+Error reduction: 25%
+80% range coverage: 82%  (target about 80%)
+
+==============================================================================
+ STEP 6: Turn a forecast into a cooking quantity (newsvendor rule)
+==============================================================================
+Veg Biryani: waste cost Co = Rs 46, lost-sale cost Cu = Rs 68
+Critical ratio CR = Cu / (Cu + Co) = 68 / 114 = 0.596
+Forecast mean 280 -> cook 291 portions (expected leftover 31.9, expected shortage 20.8, chance of running out 40%)
+
+==============================================================================
+ STEP 7: Replay the 4 weeks under three cooking policies
+==============================================================================
+                         total_cost  waste_units  lost_units  fill_rate
+policy                                                                 
+What the kitchen cooked    258767.0         6719        3686      0.899
+Simple average + 10%       260186.0         3018        5946      0.836
+This planner               182861.0         4211        2943      0.919
+
+Saving vs what the kitchen cooked: Rs 75,906 (29%)
+
+==============================================================================
+ STEP 8: Make tomorrow's cooking list (model retrained on all data)
+==============================================================================
+       item meal_slot  forecast_mean   p10   p90  critical_ratio  prep  p_stockout
+Idli Sambar breakfast          195.0 145.0 248.0            0.63   206        0.36
+Masala Dosa breakfast          132.0  93.0 174.0            0.64   141        0.36
+ Ven Pongal breakfast           82.0  55.0 112.0            0.64    89        0.34
+Veg Biryani     lunch          285.0 207.0 368.0            0.60   296        0.40
+ Lemon Rice     lunch          147.0 108.0 190.0            0.65   158        0.34
+  Curd Rice     lunch          131.0  90.0 175.0            0.61   138        0.38
+Paneer Wrap     lunch          106.0  69.0 146.0            0.58   109        0.41
+     Samosa    snacks          257.0 179.0 342.0            0.69   285        0.31
+   Veg Puff    snacks          163.0 117.0 213.0            0.63   173        0.37
+
+Total portions to cook on Mon 23 Nov 2026: 1595
+
+Done in 8 s.
